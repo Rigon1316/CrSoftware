@@ -1,16 +1,5 @@
 ---
-const projects = [
-  {
-    title: "Gestcore",
-    description: "Plataforma SaaS avanzada para la gestión integral de cartera y cobranza bancaria.",
-    tags: ["SaaS", "FinTech", "Dashboard"],
-    tech: ["HTML5", "CSS3", "JavaScript"],
-    image: "/projects/gestcore.png",
-    link: "https://www.gestcore.com",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="project-placeholder-icon"><path d="M2 3h20v14H2z"></path><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>`,
-    customClass: "zoom-img"
-  }
-];
+import { projects } from '../data/projects';
 ---
 
 <section class="projects">
@@ -22,12 +11,19 @@ const projects = [
 
     <div class="projects-grid">
       {projects.map((project, index) => (
-        <a href={project.link || "#"} target={project.link ? "_blank" : "_self"} class="project-card reveal" style={`animation-delay: ${index * 0.1}s`}>
+        <a href={project.link || "#"} target={project.link ? "_blank" : "_self"} rel={project.link ? "noopener noreferrer" : undefined} class="project-card reveal" style={`animation-delay: ${index * 0.1}s`}>
           <div class="project-preview">
             {project.image ? (
               <img src={project.image} alt={project.title} class={`project-img ${project.customClass || ''}`} />
             ) : (
               <div class="icon-wrapper" set:html={project.icon} />
+            )}
+            {project.link && (
+              <div class="preview-overlay" aria-hidden="true">
+                <span class="visit-badge">
+                  Ver sitio <span class="visit-arrow">↗</span>
+                </span>
+              </div>
             )}
           </div>
           
@@ -63,12 +59,21 @@ const projects = [
         </a>
       ))}
     </div>
+
+    <div class="projects-cta glass reveal">
+      <div class="projects-cta-text">
+        <span class="gradient-text">¿Tienes una idea en mente?</span>
+        <h3>Construyamos tu próximo caso de éxito</h3>
+        <p>Cuéntanos sobre tu proyecto y te ayudamos a llevarlo a producción con tecnología moderna y a la medida.</p>
+      </div>
+      <a href="#contacto" class="btn btn-gradient">Solicitar cotización <span class="arrow">→</span></a>
+    </div>
   </div>
 </section>
 
 <style>
   .projects {
-    padding: 4rem 0 8rem;
+    padding: 2rem 0 4rem;
   }
 
   .section-header {
@@ -90,6 +95,7 @@ const projects = [
 
   .projects-grid {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 2rem;
   }
@@ -145,6 +151,66 @@ const projects = [
 
   .project-card:hover .project-img.zoom-img {
     transform: scale(1.25);
+  }
+
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(2, 6, 23, 0.75), rgba(2, 6, 23, 0.15) 55%, transparent);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .project-card:hover .preview-overlay,
+  .project-card:focus-visible .preview-overlay {
+    opacity: 1;
+  }
+
+  .visit-badge {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    padding: 0.45rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transform: translateY(8px);
+    transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+  }
+
+  .project-card:hover .visit-badge,
+  .project-card:focus-visible .visit-badge {
+    transform: translateY(0);
+    border-color: var(--primary);
+  }
+
+  .visit-arrow {
+    color: #38bdf8;
+    transition: transform 0.25s ease;
+  }
+
+  .project-card:hover .visit-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (hover: none) {
+    .preview-overlay {
+      opacity: 1;
+    }
+    .visit-badge {
+      transform: translateY(0);
+    }
   }
 
   .cta-inline {
@@ -300,12 +366,70 @@ const projects = [
     border-color: rgba(168, 85, 247, 0.2);
   }
 
+  .projects-cta {
+    margin-top: 4rem;
+    padding: 2.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .projects-cta-text span {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+  }
+
+  .projects-cta-text h3 {
+    font-size: 1.8rem;
+    color: var(--text-main);
+    margin: 0.5rem 0 0.6rem;
+  }
+
+  .projects-cta-text p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 600px;
+  }
+
+  .btn-gradient {
+    background: linear-gradient(135deg, #6366f1, #06b6d4);
+    color: white;
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    white-space: nowrap;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-gradient .arrow {
+    transition: transform 0.3s ease;
+  }
+
+  .btn-gradient:hover .arrow {
+    transform: translateX(5px);
+  }
+
   @media (max-width: 768px) {
     .section-header h2 {
       font-size: 2.2rem;
     }
-    .projects-grid {
-      grid-template-columns: 1fr;
+    .projects-cta {
+      flex-direction: column;
+      text-align: center;
+      padding: 2rem 1.5rem;
     }
   }
 </style>
